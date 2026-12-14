@@ -11,8 +11,9 @@ entry point exist, and the closed offline evidence bundle under
 `evidence_bundle/` can be validated and summarized from its own bytes
 (see below). The bundle can also be rebuilt into a deterministic SQLite
 projection (see below), and the projection can be read through typed
-Codology declarations and links (see below). Governed functions over
-the ontology are not implemented yet.
+Codology declarations and links (see below), and each task's gate evidence
+can be assessed through a governed read-only Function over that ontology
+(see below).
 
 ## Requirements
 
@@ -95,6 +96,42 @@ wiring = bind(Path("data/projection.db"))
 sprint = wiring.read_all(SPRINT, Sprint).rows[0]
 tasks = wiring.traverse_many(SPRINT, sprint, "tasks", TASK, Task)
 ```
+
+## Evidence assessment
+
+A governed read-only Function assesses one task at a time over the typed
+projection plus the bundle documents its rows name. Document bytes count
+only when their SHA-256 matches the projection row identifying them, so
+every verdict cites hash-verified grounds: bundle-relative path plus the
+line, field or commit that decides it, with the route, the authorized
+review round, and the snapshot/coverage binding. Full-route tasks need an
+authorized PASS review round (the highest PASS round with no later
+non-PASS round; superseded rounds stay as history, and a stale PASS never
+supports another candidate), a candidate manifest for that round, and a
+checkpoint citing that candidate. Light-route tasks need the authorized
+PASS review only: no manifest or per-task checkpoint is demanded, and a
+sprint-close record is a distinct identity, never a substitute.
+
+Each required gate is `SUPPORTED`, `GAP` (coverage confirms the required
+scope was checked and the evidence is missing or recorded unmet),
+`CONFLICT` (a demonstrable mismatch between hash-verified sources), or
+`UNKNOWN` (candidate, coverage or content undetermined). The task verdict
+follows the same precedence, so an aggregate label never hides a
+non-SUPPORTED gate; grounds always list every round examined.
+
+```python
+from pathlib import Path
+
+from evidence_graph.assessment import assess_sprint, assess_task
+
+assessment = assess_task(Path("data/projection.db"), Path("evidence_bundle"), "S58-T01")
+print(assessment.verdict, assessment.authorized_round)
+report = assess_sprint(Path("data/projection.db"), Path("evidence_bundle"))
+print(report.verdict, dict(report.counts))
+```
+
+The pinned runtime's `call_function` import path also needs the wheel's
+`host` extra dependency (`argon2-cffi`) present in the environment.
 
 ## Usage
 
