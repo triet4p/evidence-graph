@@ -9,7 +9,9 @@ over evidence records.
 The package layout, build configuration, and the `evidence-graph` command
 entry point exist, and the closed offline evidence bundle under
 `evidence_bundle/` can be validated and summarized from its own bytes
-(see below). The remaining consumer runtime wiring is not implemented yet.
+(see below). The bundle can also be rebuilt into a deterministic SQLite
+projection (see below). The remaining consumer runtime wiring is not
+implemented yet.
 
 ## Requirements
 
@@ -51,8 +53,26 @@ A digest mismatch invalidates only the affected document and names it in
 route never requires) are recorded as coverage, not treated as gaps. Nothing
 in the bundle is filled in from live sources at read time.
 
+## Projection
+
+The bundle can be rebuilt into a SQLite database holding the sprint,
+its tasks and routes, review rounds, candidate manifests, checkpoint
+records, coverage, source chain, and limitations as separate rows.
+Every row carries bundle-relative provenance (`source_path` plus
+`source_sha256`): rows are keyed by exact source identity, so several
+rounds for one task — or a review and the same-named manifest — stay
+distinct rows. The projection records identity and provenance only.
+
+```bash
+evidence-graph build-projection --bundle evidence_bundle --output data/projection.db
+```
+
+Rebuilding identical bundle bytes yields an identical database file;
+an invalid bundle is rejected before any output is touched.
+
 ## Usage
 
 ```bash
 evidence-graph --version
+evidence-graph build-projection --bundle evidence_bundle --output data/projection.db
 ```
