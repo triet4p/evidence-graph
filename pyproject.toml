@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "evidence-graph"
+version = "0.1.0"
+description = "Evidence graph consumer built on Codology declarations."
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "Apache-2.0" }
+# The consumer boundary: this package builds on the Codology runtime.
+# Codology is distributed as a wheel file, not from a package index, so
+# install it from that wheel (--no-index) before installing this package.
+dependencies = ["codology==0.1.0"]
+
+[project.scripts]
+evidence-graph = "evidence_graph.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evidence_graph"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
