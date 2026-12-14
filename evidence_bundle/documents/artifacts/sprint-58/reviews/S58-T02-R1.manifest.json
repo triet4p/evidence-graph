@@ -1,0 +1,68 @@
+{
+  "schema": "omp-reviewed-snapshot/v1",
+  "task_id": "S58-T02",
+  "attempt_id": "R1",
+  "agent_id": "S58T02Review",
+  "worker_attempt_id": "A1",
+  "worker_artifact_path": "artifacts/sprint-58/S58-T02/attempt-1.md",
+  "report_path": "artifacts/sprint-58/reviews/S58-T02-R1.md",
+  "manifest_path": "artifacts/sprint-58/reviews/S58-T02-R1.manifest.json",
+  "snapshot": {
+    "repository": "F:/ai-ml/codology/.git",
+    "worktree": "F:/ai-ml/codology",
+    "git_c_root": "F:/ai-ml/codology",
+    "target_ref": "main",
+    "base_commit_sha": "2bb1675c3135c81fb46e62e305c7d8fa0517eb8c",
+    "scope": [
+      {
+        "path": "src/codology/host/invoke.py",
+        "status": "modified",
+        "base_mode": "100644",
+        "worktree_mode": "100644",
+        "base_blob_oid": "7f78161684c92b830ba3ba19a55170da0e47dbdd",
+        "worktree_raw_sha256": "4b29d15bfe6f3ccde7cc1de9a25cb17c8c319dfd1e9d1e81cd26cfed465b7631"
+      },
+      {
+        "path": "src/codology/host/invoke_contract.py",
+        "status": "added",
+        "base_mode": null,
+        "worktree_mode": "100644",
+        "base_blob_oid": null,
+        "worktree_raw_sha256": "45554f068c769109d42f40df5e419c8de1ac08e0eceb5b1a449a30bf0f03c40d"
+      },
+      {
+        "path": "src/codology/host/invoke_limit.py",
+        "status": "modified",
+        "base_mode": "100644",
+        "worktree_mode": "100644",
+        "base_blob_oid": "579f1916f66f1337a134a3607f11cfe3296e73ac",
+        "worktree_raw_sha256": "b1954ca0b69d145de31c25149ff0dbb4b0be6e45a1d33cfd06a1e6ad372ea946"
+      },
+      {
+        "path": "src/codology/host/preview.py",
+        "status": "added",
+        "base_mode": null,
+        "worktree_mode": "100644",
+        "base_blob_oid": null,
+        "worktree_raw_sha256": "e1fac80adc77aceb20d1e2de68af1b36aba626bd931de754f176b93eef658c7d"
+      },
+      {
+        "path": "src/codology/host/tool_catalog.py",
+        "status": "modified",
+        "base_mode": "100644",
+        "worktree_mode": "100644",
+        "base_blob_oid": "b2624eadab5ed2293f60ae870055cc3af0ec2449",
+        "worktree_raw_sha256": "de28251a2f3b04fbc9b9fe2f9f5a0a8d22e3259b6351452e28873260e7c4fa4f"
+      },
+      {
+        "path": "tests/test_tool_preview.py",
+        "status": "added",
+        "base_mode": null,
+        "worktree_mode": "100644",
+        "base_blob_oid": null,
+        "worktree_raw_sha256": "45ba4cb835c98c25dac7b68ced78938d851ba58efdd739f2d55640eea7166265"
+      }
+    ]
+  },
+  "snapshot_sha256": "0d5ab4b9a0fe572c1427c375d9f343ceefd4afd82ff7167a14887fe297de84ff"
+}

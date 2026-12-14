@@ -1,0 +1,36 @@
+{
+  "agent_id": "S58T03Review",
+  "attempt_id": "R1",
+  "manifest_path": "artifacts/sprint-58/reviews/S58-T03-R1.manifest.json",
+  "report_path": "artifacts/sprint-58/reviews/S58-T03-R1.md",
+  "schema": "omp-reviewed-snapshot/v1",
+  "snapshot": {
+    "base_commit_sha": "9e2b44af400cc81c52a71566c6d8796df976b2ad",
+    "git_c_root": "F:/ai-ml/codology",
+    "repository": "F:/ai-ml/codology/.git",
+    "scope": [
+      {
+        "base_blob_oid": "647133ece53713ae7ab429f70dd416d45e4b042a",
+        "base_mode": "100644",
+        "path": "src/codology/host/invoke.py",
+        "status": "modified",
+        "worktree_mode": "100644",
+        "worktree_raw_sha256": "1143874678cdb9cebb1b5a06e69e1fe4d028bd933b5732bc034ae96e3654cacc"
+      },
+      {
+        "base_blob_oid": null,
+        "base_mode": null,
+        "path": "tests/test_tool_invoke.py",
+        "status": "added",
+        "worktree_mode": "100644",
+        "worktree_raw_sha256": "73a39cd6209427bf080d631af6bb5e6b12ede33f4b766e845a437667eba55a8d"
+      }
+    ],
+    "target_ref": "main",
+    "worktree": "F:/ai-ml/codology"
+  },
+  "snapshot_sha256": "67b535be7c5431dc6fb6a8c002a47333123d91024a26c57f3a2072f82bcb0ade",
+  "task_id": "S58-T03",
+  "worker_artifact_path": "artifacts/sprint-58/S58-T03/attempt-1.md",
+  "worker_attempt_id": "A1"
+}

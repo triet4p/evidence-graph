@@ -1,0 +1,368 @@
+{
+  "format": "evidence-bundle/1",
+  "source": {
+    "repository": "github.com/triet4p/codology",
+    "milestone_commit": "d89e6c69bbe684a9e14660392d185cf85060a136",
+    "range": {
+      "base_exclusive": "35c82393785a22284a9445086de05cf0bd9c4122",
+      "tip": "d89e6c69bbe684a9e14660392d185cf85060a136"
+    },
+    "chain": [
+      {
+        "commit": "2bb1675c3135c81fb46e62e305c7d8fa0517eb8c",
+        "kind": "task-checkpoint"
+      },
+      {
+        "commit": "9e2b44af400cc81c52a71566c6d8796df976b2ad",
+        "kind": "task-checkpoint"
+      },
+      {
+        "commit": "2e44b19b3c71a5e75ce1264156754d888515876f",
+        "kind": "task-checkpoint"
+      },
+      {
+        "commit": "3c13adb5c1e6638f5d7549fa7164f29470a2b929",
+        "kind": "close-stack"
+      },
+      {
+        "commit": "dbc8e226a61a3445046ef332c3444974e1970ed7",
+        "kind": "close-stack"
+      },
+      {
+        "commit": "7d12736e321720c8c0dafec016fa1f7c2b3cd8f8",
+        "kind": "close-stack"
+      },
+      {
+        "commit": "d89e6c69bbe684a9e14660392d185cf85060a136",
+        "kind": "sprint-close"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "path": "artifacts/sprint-58/checkpoints/S58-CLOSE-C1.md",
+      "role": "sprint-close-record",
+      "provenance": "separately-provided-ignored",
+      "designation": "snapshot",
+      "revision_commit": null,
+      "blob": null,
+      "sha256": "595de8890fd1b5f2636f50c2a8c0ab48ee8deca1c7e9bd0d3e3b709761dc627c",
+      "size_bytes": 6168
+    },
+    {
+      "path": "artifacts/sprint-58/checkpoints/S58-T01-C1.md",
+      "role": "task-checkpoint",
+      "provenance": "separately-provided-ignored",
+      "designation": "snapshot",
+      "revision_commit": null,
+      "blob": null,
+      "sha256": "c9cea302e61ac53240d71905697a300a002d2b69ec18b8e71e77a28ff30f8fda",
+      "size_bytes": 4848
+    },
+    {
+      "path": "artifacts/sprint-58/checkpoints/S58-T02-C1.md",
+      "role": "task-checkpoint",
+      "provenance": "separately-provided-ignored",
+      "designation": "snapshot",
+      "revision_commit": null,
+      "blob": null,
+      "sha256": "dd53146c934e0db548bae7add7908fde1f6124994d6415440d76030713436acc",
+      "size_bytes": 5200
+    },
+    {
+      "path": "artifacts/sprint-58/checkpoints/S58-T03-C1.md",
+      "role": "task-checkpoint",
+      "provenance": "separately-provided-ignored",
+      "designation": "snapshot",
+      "revision_commit": null,
+      "blob": null,
+      "sha256": "eb3b1240efd9fc3afc6d78a30d614b32cfcc1389c1e1ef2ee00817981cdbb38f",
+      "size_bytes": 5192
+    },
+    {
+      "path": "artifacts/sprint-58/p3-conformance.md",
+      "role": "verification-metadata",
+      "provenance": "tracked-in-repo",
+      "designation": "revision",
+      "revision_commit": "d89e6c69bbe684a9e14660392d185cf85060a136",
+      "blob": "3bc63f494113d5b5bbf33ede76b1743cbfb4918b",
+      "sha256": "8e701657c107fdce8379c6d44d253704a9ae71f36a8681018a7eb6d71c46f3ea",
+      "size_bytes": 26274
+    },
+    {
+      "path": "artifacts/sprint-58/reviews/S58-T01-R1.manifest.json",
+      "role": "task-manifest",
+      "provenance": "tracked-in-repo",
+      "designation": "revision",
+      "revision_commit": "d89e6c69bbe684a9e14660392d185cf85060a136",
+      "blob": "d6159f5e719260aa9c98ffdacd6f343b099947b8",
+      "sha256": "836d6b78bfdab5de70cb792be34ac7c9d9adc203cf968879033b2bac68b8cfb9",
+      "size_bytes": 1923
+    },
+    {
+      "path": "artifacts/sprint-58/reviews/S58-T01-R1.md",
+      "role": "task-review",
+      "provenance": "tracked-in-repo",
+      "designation": "revision",
+      "revision_commit": "d89e6c69bbe684a9e14660392d185cf85060a136",
+      "blob": "0da79699eadb8286b902256d76fa07fa1454067e",
+      "sha256": "bd2c84f58becb0e1a4a1505d63e544a964396263b63f759c36a9651987d348c9",
+      "size_bytes": 5595
+    },
+    {
+      "path": "artifacts/sprint-58/reviews/S58-T02-R1.manifest.json",
+      "role": "task-manifest",
+      "provenance": "tracked-in-repo",
+      "designation": "revision",
+      "revision_commit": "d89e6c69bbe684a9e14660392d185cf85060a136",
+      "blob": "97f3c6544e6fbdab2fca96f89edd231cd83d65fe",
+      "sha256": "41e42dca5d8530df1db30d98008ad4bdfd32bc335155ee933b8e5a6d1a580151",
+      "size_bytes": 2546
+    },
+    {
+      "path": "artifacts/sprint-58/reviews/S58-T02-R1.md",
+      "role": "task-review",
+      "provenance": "tracked-in-repo",
+      "designation": "revision",
+      "revision_commit": "d89e6c69bbe684a9e14660392d185cf85060a136",
+      "blob": "119c9f1a22b161a9b8b5c3e35d5e599261ed4a19",
+      "sha256": "1faf382ba511f1584ccdd1654a2d989fb4892fc162dd276ff0ff4bf9e957b38d",
+      "size_bytes": 8136
+    },
+    {
+      "path": "artifacts/sprint-58/reviews/S58-T03-R1.manifest.json",
+      "role": "task-manifest",
+      "provenance": "tracked-in-repo",
+      "designation": "revision",
+      "revision_commit": "d89e6c69bbe684a9e14660392d185cf85060a136",
+      "blob": "1beeb8d2e9c261512bad16064d92efd0bd86403b",
+      "sha256": "88db659665f2bbc6b22ee804339ea143298a396195e6a147df84764b74f503f6",
+      "size_bytes": 1341
+    },
+    {
+      "path": "artifacts/sprint-58/reviews/S58-T03-R1.md",
+      "role": "task-review",
+      "provenance": "tracked-in-repo",
+      "designation": "revision",
+      "revision_commit": "d89e6c69bbe684a9e14660392d185cf85060a136",
+      "blob": "7231e6bf3f35eb68008af50a361e05fd4c62d130",
+      "sha256": "4cb97f5252b03fae7c9f35cd4e2548f48bd838980d0edb0b2bcea8ef364c65ec",
+      "size_bytes": 7404
+    },
+    {
+      "path": "artifacts/sprint-58/reviews/S58-T04-R1.manifest.json",
+      "role": "task-manifest",
+      "provenance": "tracked-in-repo",
+      "designation": "revision",
+      "revision_commit": "d89e6c69bbe684a9e14660392d185cf85060a136",
+      "blob": "777b9dc07feccaf086271f02153e38b26f464dd9",
+      "sha256": "0a772e4b042dc5b85442abd5f8e3232d9bbe3115dc1aafae6c1b7802536e5c02",
+      "size_bytes": 3280
+    },
+    {
+      "path": "artifacts/sprint-58/reviews/S58-T04-R1.md",
+      "role": "task-review",
+      "provenance": "tracked-in-repo",
+      "designation": "revision",
+      "revision_commit": "d89e6c69bbe684a9e14660392d185cf85060a136",
+      "blob": "78830c0c86c659e9fc6bb29cecae0d389e071e0b",
+      "sha256": "a2fec3bcc88994f90823ca67b3bc5c02b003e4f0ff9040adf120d8e81febb216",
+      "size_bytes": 7692
+    },
+    {
+      "path": "artifacts/sprint-58/reviews/S58-T05-R1.md",
+      "role": "task-review",
+      "provenance": "separately-provided-ignored",
+      "designation": "snapshot",
+      "revision_commit": null,
+      "blob": null,
+      "sha256": "9fe75df181b9e46bda818591ba78831a06d45ffb48687f30818d9d4b3882c721",
+      "size_bytes": 6098
+    },
+    {
+      "path": "artifacts/sprint-58/reviews/S58-T05-R2.md",
+      "role": "task-review",
+      "provenance": "tracked-in-repo",
+      "designation": "revision",
+      "revision_commit": "d89e6c69bbe684a9e14660392d185cf85060a136",
+      "blob": "53009c43f56ca08be147383f630815746ec0352b",
+      "sha256": "b775cfb4b35f1748ae50ec9535c31ab80f663325970566ed37144906e5c5818a",
+      "size_bytes": 2867
+    },
+    {
+      "path": "artifacts/sprint-58/reviews/S58-T06-R1.manifest.json",
+      "role": "task-manifest",
+      "provenance": "tracked-in-repo",
+      "designation": "revision",
+      "revision_commit": "d89e6c69bbe684a9e14660392d185cf85060a136",
+      "blob": "f07f8f0fd570953c87530e8e091ccb786f53918e",
+      "sha256": "10689cd8ce74b760815e3363bf5c8a27271d69d7d5a3c6233a4fe7b32eca73be",
+      "size_bytes": 4471
+    },
+    {
+      "path": "artifacts/sprint-58/reviews/S58-T06-R1.md",
+      "role": "task-review",
+      "provenance": "tracked-in-repo",
+      "designation": "revision",
+      "revision_commit": "d89e6c69bbe684a9e14660392d185cf85060a136",
+      "blob": "9526f75ce12f8623906844dbbe279912e975cb17",
+      "sha256": "467489e865f0278253b05884b933a7dbb1ef4f9de00cfdda04c3ff32b7f871aa",
+      "size_bytes": 6877
+    },
+    {
+      "path": "docs/PLAN.md",
+      "role": "claims-plan",
+      "provenance": "tracked-in-repo",
+      "designation": "revision",
+      "revision_commit": "d89e6c69bbe684a9e14660392d185cf85060a136",
+      "blob": "ce361dd372109eb3b530bdd4f8d33fc76efd6cf4",
+      "sha256": "aced7c2cf1770b93f8fcc68f093e475ae157b3fe9686e3ea6823e989e24dd367",
+      "size_bytes": 54435
+    },
+    {
+      "path": "docs/sprint-plans/sprint-58.md",
+      "role": "claims-plan",
+      "provenance": "tracked-in-repo",
+      "designation": "revision",
+      "revision_commit": "d89e6c69bbe684a9e14660392d185cf85060a136",
+      "blob": "606365d1d09bb7b1cbf2edbd992b425e69af7040",
+      "sha256": "43d0752ab7722ae82e4a870338d145b29427e3814ce9b11c0bf3ddc4eaf92ec2",
+      "size_bytes": 8239
+    }
+  ],
+  "coverage": [
+    {
+      "scope": "artifacts/sprint-58/checkpoints/S58-CLOSE-C1.md",
+      "status": "present",
+      "note": "separately provided snapshot; no revision identity claimed"
+    },
+    {
+      "scope": "artifacts/sprint-58/checkpoints/S58-T01-C1.md",
+      "status": "present",
+      "note": "separately provided snapshot; no revision identity claimed"
+    },
+    {
+      "scope": "artifacts/sprint-58/checkpoints/S58-T02-C1.md",
+      "status": "present",
+      "note": "separately provided snapshot; no revision identity claimed"
+    },
+    {
+      "scope": "artifacts/sprint-58/checkpoints/S58-T03-C1.md",
+      "status": "present",
+      "note": "separately provided snapshot; no revision identity claimed"
+    },
+    {
+      "scope": "artifacts/sprint-58/p3-conformance.md",
+      "status": "present",
+      "note": "revision at milestone, blob 3bc63f494113d5b5bbf33ede76b1743cbfb4918b"
+    },
+    {
+      "scope": "artifacts/sprint-58/reviews/S58-T01-R1.manifest.json",
+      "status": "present",
+      "note": "revision at milestone, blob d6159f5e719260aa9c98ffdacd6f343b099947b8"
+    },
+    {
+      "scope": "artifacts/sprint-58/reviews/S58-T01-R1.md",
+      "status": "present",
+      "note": "revision at milestone, blob 0da79699eadb8286b902256d76fa07fa1454067e"
+    },
+    {
+      "scope": "artifacts/sprint-58/reviews/S58-T02-R1.manifest.json",
+      "status": "present",
+      "note": "revision at milestone, blob 97f3c6544e6fbdab2fca96f89edd231cd83d65fe"
+    },
+    {
+      "scope": "artifacts/sprint-58/reviews/S58-T02-R1.md",
+      "status": "present",
+      "note": "revision at milestone, blob 119c9f1a22b161a9b8b5c3e35d5e599261ed4a19"
+    },
+    {
+      "scope": "artifacts/sprint-58/reviews/S58-T03-R1.manifest.json",
+      "status": "present",
+      "note": "revision at milestone, blob 1beeb8d2e9c261512bad16064d92efd0bd86403b"
+    },
+    {
+      "scope": "artifacts/sprint-58/reviews/S58-T03-R1.md",
+      "status": "present",
+      "note": "revision at milestone, blob 7231e6bf3f35eb68008af50a361e05fd4c62d130"
+    },
+    {
+      "scope": "artifacts/sprint-58/reviews/S58-T04-R1.manifest.json",
+      "status": "present",
+      "note": "revision at milestone, blob 777b9dc07feccaf086271f02153e38b26f464dd9"
+    },
+    {
+      "scope": "artifacts/sprint-58/reviews/S58-T04-R1.md",
+      "status": "present",
+      "note": "revision at milestone, blob 78830c0c86c659e9fc6bb29cecae0d389e071e0b"
+    },
+    {
+      "scope": "artifacts/sprint-58/reviews/S58-T05-R1.md",
+      "status": "present",
+      "note": "separately provided snapshot; no revision identity claimed"
+    },
+    {
+      "scope": "artifacts/sprint-58/reviews/S58-T05-R2.md",
+      "status": "present",
+      "note": "revision at milestone, blob 53009c43f56ca08be147383f630815746ec0352b"
+    },
+    {
+      "scope": "artifacts/sprint-58/reviews/S58-T06-R1.manifest.json",
+      "status": "present",
+      "note": "revision at milestone, blob f07f8f0fd570953c87530e8e091ccb786f53918e"
+    },
+    {
+      "scope": "artifacts/sprint-58/reviews/S58-T06-R1.md",
+      "status": "present",
+      "note": "revision at milestone, blob 9526f75ce12f8623906844dbbe279912e975cb17"
+    },
+    {
+      "scope": "docs/PLAN.md",
+      "status": "present",
+      "note": "revision at milestone, blob ce361dd372109eb3b530bdd4f8d33fc76efd6cf4"
+    },
+    {
+      "scope": "docs/sprint-plans/sprint-58.md",
+      "status": "present",
+      "note": "revision at milestone, blob 606365d1d09bb7b1cbf2edbd992b425e69af7040"
+    },
+    {
+      "scope": "artifacts/sprint-58/reviews/S58-T05-R1.manifest.json",
+      "status": "out-of-scope",
+      "note": "The applicable route requires no frozen-snapshot manifest; absence is by design, not a gap."
+    },
+    {
+      "scope": "artifacts/sprint-58/reviews/S58-T05-R2.manifest.json",
+      "status": "out-of-scope",
+      "note": "The applicable route requires no frozen-snapshot manifest; absence is by design, not a gap."
+    },
+    {
+      "scope": "artifacts/sprint-58/checkpoints/S58-T0[456]-C1.md",
+      "status": "out-of-scope",
+      "note": "Per-task checkpoint records are not applicable for light routes; the sprint-close record is a distinct identity, not a substitute."
+    },
+    {
+      "scope": "artifacts/sprint-58/S58-T*/",
+      "status": "out-of-scope",
+      "note": "Worker attempt summaries are not review, manifest, or checkpoint gate records and are outside this bundle's scope."
+    },
+    {
+      "scope": "artifacts/sprint-58/reviews/P3-DR1-R1.md",
+      "status": "out-of-scope",
+      "note": "Supplementary review at a distinct level; not a task gate record and not a substitute for any captured task review."
+    },
+    {
+      "scope": "*",
+      "status": "out-of-scope",
+      "note": "Any path not listed as a document or coverage scope above is out-of-scope; coverage claims are exact-path only."
+    }
+  ],
+  "limitations": [
+    "Snapshot documents are separately provided ignored artifacts: their byte identity rests on the provided workspace copies captured into this bundle; no repository blob corroborates them and no revision identity is claimed.",
+    "Same path, different source: the live worktree copy of docs/PLAN.md differs from the milestone revision captured here. Only the recorded revision bytes are bundle content; the live copy is not bundle evidence.",
+    "Coverage is exact-path only for the listed scopes. Anything not listed is out-of-scope, not confirmed-missing, and must not be filled from live checkout, Git, or network data.",
+    "Where the applicable route requires no frozen-snapshot manifest, the absence of that manifest is by design and recorded as out-of-scope, not as a coverage gap.",
+    "Historical review/checkpoint candidate digests recorded inside the captured documents are distinct from this bundle's content digests and snapshot ID; the two identities must not be conflated."
+  ],
+  "snapshot_id": "df2547eea338533ec38f5f1227cebd2a21b1454fff4b459e5cf08870869292d9"
+}

@@ -1,0 +1,84 @@
+{
+  "agent_id": "S58T04Review",
+  "attempt_id": "R1",
+  "manifest_path": "artifacts/sprint-58/reviews/S58-T04-R1.manifest.json",
+  "report_path": "artifacts/sprint-58/reviews/S58-T04-R1.md",
+  "schema": "omp-reviewed-snapshot/v1",
+  "snapshot": {
+    "base_commit_sha": "2e44b19b3c71a5e75ce1264156754d888515876f",
+    "git_c_root": "F:/ai-ml/codology",
+    "repository": "F:/ai-ml/codology/.git",
+    "scope": [
+      {
+        "base_blob_oid": null,
+        "base_mode": null,
+        "path": "consumer_packages/host_tool_consumer/README.md",
+        "status": "added",
+        "worktree_mode": "100644",
+        "worktree_raw_sha256": "c553b98577cedf74caa0fae71e1992df2677da4dd36746a597feae2bb6cdecf7"
+      },
+      {
+        "base_blob_oid": null,
+        "base_mode": null,
+        "path": "consumer_packages/host_tool_consumer/pyproject.toml",
+        "status": "added",
+        "worktree_mode": "100644",
+        "worktree_raw_sha256": "36d146da15111ff653c14a0bcdc64194242169ffa182cac60285050467660b53"
+      },
+      {
+        "base_blob_oid": null,
+        "base_mode": null,
+        "path": "consumer_packages/host_tool_consumer/src/host_tool_consumer/__init__.py",
+        "status": "added",
+        "worktree_mode": "100644",
+        "worktree_raw_sha256": "228de9a5ca155a5b9d4d5356df8286c7036a749d33b4db09bfa434bcc1ce6aef"
+      },
+      {
+        "base_blob_oid": null,
+        "base_mode": null,
+        "path": "consumer_packages/host_tool_consumer/src/host_tool_consumer/client.py",
+        "status": "added",
+        "worktree_mode": "100644",
+        "worktree_raw_sha256": "f8c94d068a5174ff7bfd455295b1b25ae5fe8746c8ce17af099fb31bf165e24d"
+      },
+      {
+        "base_blob_oid": null,
+        "base_mode": null,
+        "path": "consumer_packages/host_tool_consumer/src/host_tool_consumer/inputs.py",
+        "status": "added",
+        "worktree_mode": "100644",
+        "worktree_raw_sha256": "bd1784ae9a9923151e5106229dac84f7ae031a0b52424b769381564f9b51a834"
+      },
+      {
+        "base_blob_oid": null,
+        "base_mode": null,
+        "path": "consumer_packages/host_tool_consumer/src/host_tool_consumer/pydantic_inputs.py",
+        "status": "added",
+        "worktree_mode": "100644",
+        "worktree_raw_sha256": "a0b8b5d00328a42a16857d0f338397e418e76bb616100a510daade3ac92b2d66"
+      },
+      {
+        "base_blob_oid": null,
+        "base_mode": null,
+        "path": "tests/external_tool_consumer_runner.py",
+        "status": "added",
+        "worktree_mode": "100644",
+        "worktree_raw_sha256": "0f26df8c031f2e024485bc0c8e5fd395090d24d4970c4748ed53ac3d8f49db3b"
+      },
+      {
+        "base_blob_oid": null,
+        "base_mode": null,
+        "path": "tests/test_external_tool_consumer.py",
+        "status": "added",
+        "worktree_mode": "100644",
+        "worktree_raw_sha256": "19bf63d2ded10c5494da1824b8028bf149ea22608dcd901e0b33046a176f3ec3"
+      }
+    ],
+    "target_ref": "main",
+    "worktree": "F:/ai-ml/codology"
+  },
+  "snapshot_sha256": "a8653ce8155764fb1a0570fd93560e432f3b97906a51eaa35b81f211e1882b4b",
+  "task_id": "S58-T04",
+  "worker_artifact_path": "artifacts/sprint-58/S58-T04/attempt-1.md",
+  "worker_attempt_id": "A1"
+}
