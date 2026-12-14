@@ -12,6 +12,13 @@ checkpoint record is a separate row linked to the document it was
 derived from. This module records identity and provenance only; it
 contains no interpretation of document contents beyond the structural
 identifiers parsed below.
+
+Every bound table also carries deployment partition columns: tenant
+is the sprint the row belongs to, scope is the bundle snapshot, and
+version is the immutable revision (always 1). They are physical
+placement for typed binding only; they add no evidence content, and
+keys and foreign keys are tenant-scoped composites over the logical
+identities above.
 """
 
 from __future__ import annotations
@@ -40,7 +47,7 @@ __all__ = [
 ]
 
 _APPLICATION_ID = 0x45565031  # fixed marker, "EVP1"; part of every rebuild
-_USER_VERSION = 1
+_USER_VERSION = 2
 
 REVIEW_ROLE = "task-review"
 CANDIDATE_ROLE = "task-manifest"
@@ -65,7 +72,7 @@ CREATE TABLE bundle_snapshot (
     manifest_sha256 TEXT NOT NULL
 ) STRICT;
 CREATE TABLE document_record (
-    source_path TEXT PRIMARY KEY,
+    source_path TEXT NOT NULL,
     role TEXT NOT NULL,
     provenance TEXT NOT NULL,
     designation TEXT NOT NULL,
@@ -73,48 +80,80 @@ CREATE TABLE document_record (
     blob TEXT,
     source_sha256 TEXT NOT NULL,
     size_bytes INTEGER NOT NULL,
-    snapshot_id TEXT NOT NULL REFERENCES bundle_snapshot (snapshot_id)
+    snapshot_id TEXT NOT NULL REFERENCES bundle_snapshot (snapshot_id),
+    tenant TEXT NOT NULL,
+    scope TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    PRIMARY KEY (tenant, source_path)
 ) STRICT;
 CREATE TABLE sprint (
-    sprint_id TEXT PRIMARY KEY,
+    sprint_id TEXT NOT NULL,
     source_path TEXT NOT NULL UNIQUE,
     source_sha256 TEXT NOT NULL,
     source_size_bytes INTEGER NOT NULL,
-    snapshot_id TEXT NOT NULL REFERENCES bundle_snapshot (snapshot_id)
+    snapshot_id TEXT NOT NULL REFERENCES bundle_snapshot (snapshot_id),
+    tenant TEXT NOT NULL,
+    scope TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    PRIMARY KEY (tenant, sprint_id),
+    FOREIGN KEY (tenant, source_path) REFERENCES document_record (tenant, source_path)
 ) STRICT;
 CREATE TABLE task (
-    task_id TEXT PRIMARY KEY,
-    sprint_id TEXT NOT NULL REFERENCES sprint (sprint_id),
+    task_id TEXT NOT NULL,
+    sprint_id TEXT NOT NULL,
     route TEXT NOT NULL,
     source_path TEXT NOT NULL,
     source_sha256 TEXT NOT NULL,
-    source_size_bytes INTEGER NOT NULL
+    source_size_bytes INTEGER NOT NULL,
+    tenant TEXT NOT NULL,
+    scope TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    PRIMARY KEY (tenant, task_id),
+    FOREIGN KEY (tenant, sprint_id) REFERENCES sprint (tenant, sprint_id),
+    FOREIGN KEY (tenant, source_path) REFERENCES document_record (tenant, source_path)
 ) STRICT;
 CREATE TABLE review_round (
-    task_id TEXT NOT NULL REFERENCES task (task_id),
+    task_id TEXT NOT NULL,
     review_round INTEGER NOT NULL,
-    source_path TEXT NOT NULL UNIQUE,
+    source_path TEXT NOT NULL,
     source_sha256 TEXT NOT NULL,
     source_size_bytes INTEGER NOT NULL,
-    PRIMARY KEY (task_id, review_round)
+    tenant TEXT NOT NULL,
+    scope TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    PRIMARY KEY (tenant, source_path),
+    UNIQUE (tenant, task_id, review_round),
+    FOREIGN KEY (tenant, task_id) REFERENCES task (tenant, task_id),
+    FOREIGN KEY (tenant, source_path) REFERENCES document_record (tenant, source_path)
 ) STRICT;
 CREATE TABLE candidate_manifest (
-    task_id TEXT NOT NULL REFERENCES task (task_id),
+    task_id TEXT NOT NULL,
     candidate_round INTEGER NOT NULL,
-    source_path TEXT NOT NULL UNIQUE,
+    source_path TEXT NOT NULL,
     source_sha256 TEXT NOT NULL,
     source_size_bytes INTEGER NOT NULL,
-    PRIMARY KEY (task_id, candidate_round)
+    tenant TEXT NOT NULL,
+    scope TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    PRIMARY KEY (tenant, source_path),
+    UNIQUE (tenant, task_id, candidate_round),
+    FOREIGN KEY (tenant, task_id) REFERENCES task (tenant, task_id),
+    FOREIGN KEY (tenant, source_path) REFERENCES document_record (tenant, source_path)
 ) STRICT;
 CREATE TABLE checkpoint_record (
     record_type TEXT NOT NULL,
     owner_id TEXT NOT NULL,
     checkpoint_round INTEGER NOT NULL,
-    task_id TEXT REFERENCES task (task_id),
-    source_path TEXT NOT NULL UNIQUE,
+    task_id TEXT,
+    source_path TEXT NOT NULL,
     source_sha256 TEXT NOT NULL,
     source_size_bytes INTEGER NOT NULL,
-    PRIMARY KEY (source_path)
+    tenant TEXT NOT NULL,
+    scope TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    PRIMARY KEY (tenant, source_path),
+    FOREIGN KEY (tenant, task_id) REFERENCES task (tenant, task_id),
+    FOREIGN KEY (tenant, source_path) REFERENCES document_record (tenant, source_path)
 ) STRICT;
 CREATE TABLE coverage_entry (
     scope TEXT PRIMARY KEY,
@@ -287,7 +326,7 @@ def build_projection(bundle_dir: Path, output_path: Path) -> ProjectionReport:
                 )
                 row_counts["bundle_snapshot"] = 1
                 connection.executemany(
-                    "INSERT INTO document_record VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    "INSERT INTO document_record VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     [
                         (
                             doc.path,
@@ -299,24 +338,30 @@ def build_projection(bundle_dir: Path, output_path: Path) -> ProjectionReport:
                             doc.sha256,
                             doc.size_bytes,
                             manifest.snapshot_id,
+                            sprint_id,
+                            manifest.snapshot_id,
+                            1,
                         )
                         for doc in documents
                     ],
                 )
                 row_counts["document_record"] = len(documents)
                 connection.execute(
-                    "INSERT INTO sprint VALUES (?, ?, ?, ?, ?)",
+                    "INSERT INTO sprint VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                     (
                         sprint_id,
                         plan_doc.path,
                         plan_doc.sha256,
                         plan_doc.size_bytes,
                         manifest.snapshot_id,
+                        sprint_id,
+                        manifest.snapshot_id,
+                        1,
                     ),
                 )
                 row_counts["sprint"] = 1
                 connection.executemany(
-                    "INSERT INTO task VALUES (?, ?, ?, ?, ?, ?)",
+                    "INSERT INTO task VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     [
                         (
                             row.task_id,
@@ -325,31 +370,63 @@ def build_projection(bundle_dir: Path, output_path: Path) -> ProjectionReport:
                             plan_doc.path,
                             plan_doc.sha256,
                             plan_doc.size_bytes,
+                            sprint_id,
+                            manifest.snapshot_id,
+                            1,
                         )
                         for row in tasks
                     ],
                 )
                 row_counts["task"] = len(tasks)
                 connection.executemany(
-                    "INSERT INTO review_round VALUES (?, ?, ?, ?, ?)",
+                    "INSERT INTO review_round VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                     [
-                        (owner, round_no, doc.path, doc.sha256, doc.size_bytes)
+                        (
+                            owner,
+                            round_no,
+                            doc.path,
+                            doc.sha256,
+                            doc.size_bytes,
+                            sprint_id,
+                            manifest.snapshot_id,
+                            1,
+                        )
                         for owner, round_no, doc in reviews
                     ],
                 )
                 row_counts["review_round"] = len(reviews)
                 connection.executemany(
-                    "INSERT INTO candidate_manifest VALUES (?, ?, ?, ?, ?)",
+                    "INSERT INTO candidate_manifest VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                     [
-                        (owner, round_no, doc.path, doc.sha256, doc.size_bytes)
+                        (
+                            owner,
+                            round_no,
+                            doc.path,
+                            doc.sha256,
+                            doc.size_bytes,
+                            sprint_id,
+                            manifest.snapshot_id,
+                            1,
+                        )
                         for owner, round_no, doc in candidates
                     ],
                 )
                 row_counts["candidate_manifest"] = len(candidates)
                 connection.executemany(
-                    "INSERT INTO checkpoint_record VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    "INSERT INTO checkpoint_record VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     [
-                        (kind, owner, round_no, linked, doc.path, doc.sha256, doc.size_bytes)
+                        (
+                            kind,
+                            owner,
+                            round_no,
+                            linked,
+                            doc.path,
+                            doc.sha256,
+                            doc.size_bytes,
+                            sprint_id,
+                            manifest.snapshot_id,
+                            1,
+                        )
                         for kind, owner, round_no, linked, doc in checkpoints
                     ],
                 )

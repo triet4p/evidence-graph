@@ -10,8 +10,9 @@ The package layout, build configuration, and the `evidence-graph` command
 entry point exist, and the closed offline evidence bundle under
 `evidence_bundle/` can be validated and summarized from its own bytes
 (see below). The bundle can also be rebuilt into a deterministic SQLite
-projection (see below). The remaining consumer runtime wiring is not
-implemented yet.
+projection (see below), and the projection can be read through typed
+Codology declarations and links (see below). Governed functions over
+the ontology are not implemented yet.
 
 ## Requirements
 
@@ -69,6 +70,31 @@ evidence-graph build-projection --bundle evidence_bundle --output data/projectio
 
 Rebuilding identical bundle bytes yields an identical database file;
 an invalid bundle is rejected before any output is touched.
+
+## Ontology and typed reads
+
+The projection tables are declared as six Codology object types —
+sprint, task, review round, candidate manifest, checkpoint record and
+source document — linked sprint → task → review/candidate/checkpoint →
+source document. Binding seals the mapping to one exact projection
+file through preflight; a file whose schema does not match is refused
+unchanged. Typed reads and link traversal go through the governed
+query and edge-execution paths only, and an edge the projection does
+not contain stays absent: nothing is synthesized at read time. Each
+bound table carries deployment partition columns for the binding
+(tenant is its sprint, scope is its bundle snapshot, version is the
+immutable revision 1); they carry no evidence content.
+
+```python
+from pathlib import Path
+
+from evidence_graph.binding import bind
+from evidence_graph.model import SPRINT, TASK, Sprint, Task
+
+wiring = bind(Path("data/projection.db"))
+sprint = wiring.read_all(SPRINT, Sprint).rows[0]
+tasks = wiring.traverse_many(SPRINT, sprint, "tasks", TASK, Task)
+```
 
 ## Usage
 
